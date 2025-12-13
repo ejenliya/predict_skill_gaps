@@ -27,7 +27,7 @@ def embed_skills(skill_list):
     if isinstance(skill_list, str):
         skill_list = [skill.strip() for skill in skill_list.split(',')]
         print(skill_list)
-    return np.mean(model.encode(skill_list), axis=0)
+    return np.mean(model.encode(skill_list, normalize_embeddings=True), axis=0)
 
 df['cluster_embedding'] = df['skills_list'].apply(embed_skills)
 #%%
@@ -47,7 +47,7 @@ user_skills = ['aws', 'asure', 'git', 'java', 'cloud computing']
 # ['python', 'hadoop', 'aws', 'spark', 'data warehousing', 'emr', 'snowflake']
 
 # gerenate embedding
-user_embedding = model.encode(user_skills)
+user_embedding = model.encode(user_skills, normalize_embeddings=True)
 # apply umap
 user_umap_embedding = reducer.transform([np.mean(user_embedding, axis=0)])[0]
 #%%

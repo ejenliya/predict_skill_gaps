@@ -35,7 +35,8 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 #%%
 # generate embeddings
 sample_df = df.sample(n=min(600000, len(df)), random_state=42) # change subset size
-job_embeddings = model.encode(sample_df["job_summary_clean"].tolist(), batch_size=64, show_progress_bar=True)
+job_embeddings = model.encode(sample_df["job_summary_clean"].tolist(), batch_size=64,
+                              normalize_embeddings=True, show_progress_bar=True)
 # skill_embeddings = model.encode(representative_skills, batch_size=64, show_progress_bar=True)
 #%%
 # umap with cosine distance
